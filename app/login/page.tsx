@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Card } from "primereact/card";
 import { InputText } from "primereact/inputtext";
@@ -7,37 +7,122 @@ import { Button } from "primereact/button";
 import { checkTheUser, verifyOtp } from "@/services/auth.service";
 import { Toast } from 'primereact/toast';
 import axios from "axios";
-
+import "./login.css";
+import { useRouter } from "next/navigation";
 
 export default function Login() {
   const [identifier, setIdentifier] = useState("");
   const [loading, setLoading] = useState(false);
   const [showOtpInput, setShowOtpInput] = useState(false);
   const [userOtp, setUserOtp] = useState(["", "", "", "", "", ""]);
+  const otpRefs = useRef<(HTMLInputElement | null)[]>([]);
   const toast = useRef<Toast>(null);
+  const router = useRouter();
+const handleContinue = async () => {
+  const value = identifier.trim();
 
- const handleContinue = async () => {
-  if (!identifier.trim()) {
+  if (!value) {
     return;
   }
+
+  // Check domain only if the input looks like an email
+  if (value.includes("@")) {
+    const email = value.toLowerCase();
+
+    const isValidDomain =
+      email.endsWith("@ibsindia.org") ||
+      email.endsWith("@ifheindia.org");
+
+    if (!isValidDomain) {
+      toast.current?.show({
+        severity: "error",
+        summary: "Invalid Email",
+        detail: "Please use your IBS India or IFHE India email address.",
+      });
+      return;
+    }
+  }
+
   setLoading(true);
+
   try {
-    await checkTheUser(identifier);
+    await checkTheUser(value);
     setShowOtpInput(true);
   } catch (error) {
     if (axios.isAxiosError(error)) {
       if (error.response?.status === 404) {
-        toast.current?.show({ severity: 'error', summary: 'Error', detail: 'User not found. Please check your email or ID.' });
+        toast.current?.show({
+          severity: "error",
+          summary: "Error",
+          detail: "User not found. Please check your email or ID.",
+        });
       } else {
-        toast.current?.show({ severity: 'error', summary: 'Error', detail: error.response?.data?.message || "Something went wrong. Please try again."});
+        toast.current?.show({
+          severity: "error",
+          summary: "Error",
+          detail:
+            error.response?.data?.message ||
+            "Something went wrong. Please try again.",
+        });
       }
     } else {
-      toast.current?.show({ severity: 'error', summary: 'Error', detail: "Something went wrong. Please try again." });
+      toast.current?.show({
+        severity: "error",
+        summary: "Error",
+        detail: "Something went wrong. Please try again.",
+      });
     }
   } finally {
     setLoading(false);
   }
 };
+useEffect(() => {
+  if (showOtpInput) {
+    setTimeout(() => {
+      otpRefs.current[0]?.focus();
+    }, 100);
+  }
+}, [showOtpInput]);
+
+const getRoleFromToken = (token: string) => {
+  try {
+    const payload = JSON.parse(
+      atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))
+    );
+
+    return payload.role;
+  } catch (error) {
+    console.error("Unable to decode access token:", error);
+    return null;
+  }
+};
+
+useEffect(() => {
+  const accessToken = sessionStorage.getItem("access_token");
+  if (accessToken) {
+    const role = getRoleFromToken(accessToken);
+    switch (role) {
+  case "CLIENT":
+    router.push("/client/home");
+    break;
+
+  case "COUNSELLOR":
+    router.push("/counsellor/home");
+    break;
+
+  case "ADMIN":
+    router.push("/admin/home");
+    break;
+
+  default:
+    toast.current?.show({
+      severity: "error",
+      summary: "Login Error",
+      detail: "Invalid user role.",
+    });
+}
+  }
+},[]);
 
 const OTPSubmit = async () => {
   const otp = userOtp.join("");
@@ -58,9 +143,47 @@ const OTPSubmit = async () => {
   setLoading(true);
 
   try {
-    const response = await verifyOtp(identifier, otp);
+  const response = await verifyOtp(identifier, otp);
 
-    console.log("OTP verified:", response);
+console.log("OTP verified:", response);
+
+const accessToken = response.access_token;
+
+if (!accessToken) {
+  toast.current?.show({
+    severity: "error",
+    summary: "Login Error",
+    detail: "Access token was not received.",
+  });
+  return;
+}
+
+sessionStorage.setItem("access_token", accessToken);
+
+const role = getRoleFromToken(accessToken);
+
+console.log("Logged-in role:", role);
+
+switch (role) {
+  case "CLIENT":
+    router.push("/client/home");
+    break;
+
+  case "COUNSELLOR":
+    router.push("/counsellor/home");
+    break;
+
+  case "ADMIN":
+    router.push("/admin/home");
+    break;
+
+  default:
+    toast.current?.show({
+      severity: "error",
+      summary: "Login Error",
+      detail: "Invalid user role.",
+    });
+}
 
   } catch (error) {
     console.error("OTP verification failed:", error);
@@ -124,6 +247,9 @@ const OTPSubmit = async () => {
     <InputText
       key={index}
       id={`otp-${index}`}
+      ref={(el) => {
+        otpRefs.current[index] = el;
+      }}
       value={digit}
       onChange={(e) => {
         const value = e.target.value.replace(/\D/g, "").slice(-1);
@@ -131,6 +257,17 @@ const OTPSubmit = async () => {
         const newOtp = [...userOtp];
         newOtp[index] = value;
         setUserOtp(newOtp);
+
+        // Move to next input after entering a digit
+        if (value && index < userOtp.length - 1) {
+          otpRefs.current[index + 1]?.focus();
+        }
+      }}
+      onKeyDown={(e) => {
+        // Move to previous input when Backspace is pressed on an empty field
+        if (e.key === "Backspace" && !userOtp[index] && index > 0) {
+          otpRefs.current[index - 1]?.focus();
+        }
       }}
       maxLength={1}
       className="student-otp-input"

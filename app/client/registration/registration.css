@@ -1,0 +1,225 @@
+.registration-page {
+  min-height: 100vh;
+  background: var(--background);
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 50px 20px;
+}
+
+.registration-container {
+  width: 100%;
+  max-width: 850px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 18px;
+}
+
+/* =========================================
+   Student / Employee Toggle
+========================================= */
+
+.client-type-switch {
+  display: flex;
+  width: fit-content;
+  height: 56px;
+
+  background: #ffffff;
+  border: 2px solid #cfd5df;
+  border-radius: 14px;
+
+  overflow: hidden;
+
+  box-shadow: 0 8px 20px rgba(13, 56, 102, 0.08);
+}
+
+.client-type-option {
+  min-width: 150px;
+
+  padding: 0 28px;
+
+  border: none;
+  background: #ffffff;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+
+  color: #667085;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.client-type-option + .client-type-option {
+  border-left: 1px solid #cfd5df;
+}
+
+.client-type-option.active {
+  color: #ffffff;
+  background: var(--primary-gradient);
+}
+
+.client-type-option:hover:not(.active) {
+  background: #f5f8fa;
+  color: var(--primary);
+}
+
+
+/* =========================================
+   Registration Card
+========================================= */
+
+.registration-card {
+  width: 100%;
+
+  border-radius: 20px;
+  border: 1px solid var(--border);
+
+  box-shadow: 0 12px 35px rgba(13, 56, 102, 0.08);
+
+  overflow: hidden;
+}
+
+.registration-card .p-card-body {
+  padding: 40px;
+}
+
+
+/* =========================================
+   Header
+========================================= */
+
+.registration-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.registration-header h1 {
+  margin: 0;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+
+  color: var(--text-primary);
+}
+
+.registration-header p {
+  margin: 8px 0 0;
+
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+
+/* =========================================
+   Rows
+========================================= */
+
+.registration-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+
+/* =========================================
+   Fields
+========================================= */
+
+.registration-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.registration-field label {
+  font-size: 14px;
+  font-weight: 600;
+
+  color: var(--text-primary);
+}
+
+.registration-field .p-inputtext {
+  width: 100%;
+  height: 46px;
+
+  border-radius: 10px;
+  border: 1px solid var(--border);
+
+  padding: 0 14px;
+
+  font-family: "Poppins", sans-serif;
+}
+
+.registration-field .p-inputtext:focus {
+  border-color: var(--primary-light);
+
+  box-shadow: 0 0 0 2px rgba(18, 125, 138, 0.12);
+}
+
+
+/* =========================================
+   Submit Button
+========================================= */
+
+.registration-submit {
+  width: 100%;
+  height: 48px;
+
+  margin-top: 5px;
+
+  border: none !important;
+  border-radius: 10px !important;
+
+  background: var(--primary-gradient) !important;
+
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   Responsive
+========================================= */
+
+@media (max-width: 700px) {
+
+  .registration-page {
+    padding: 30px 15px;
+  }
+
+  .registration-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .registration-card .p-card-body {
+    padding: 25px 20px;
+  }
+
+  .client-type-switch {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .client-type-option {
+    min-width: 0;
+    width: 50%;
+
+    padding: 0 15px;
+
+    font-size: 15px;
+  }
+}
