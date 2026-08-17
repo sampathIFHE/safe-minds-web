@@ -1,0 +1,373 @@
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+.counsellor-topbar {
+  position: sticky;
+
+  top: 0;
+
+  width: 100%;
+  height: 70px;
+
+  flex-shrink: 0;
+
+  z-index: 90;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+
+  padding: 0 28px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #e5e9ed;
+
+  font-family: "Poppins", sans-serif;
+}
+
+
+/* =========================================================
+   LEFT
+========================================================= */
+
+.topbar-left {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+}
+
+
+.topbar-page-info {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.topbar-role {
+  color: #98a2b3;
+
+  font-size: 8px;
+  font-weight: 600;
+
+  letter-spacing: 0.7px;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   RIGHT
+========================================================= */
+
+.topbar-right {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+}
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+.notification-button {
+  position: relative;
+
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #667085;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+
+.notification-button:hover {
+  color: #127d8a;
+
+  background: #f2f8f8;
+}
+
+
+.notification-dot {
+  position: absolute;
+
+  top: 7px;
+  right: 7px;
+
+  width: 6px;
+  height: 6px;
+
+  border: 1.5px solid #ffffff;
+
+  border-radius: 50%;
+
+  background: #4caf50;
+}
+
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.topbar-divider {
+  width: 1px;
+  height: 28px;
+
+  flex-shrink: 0;
+
+  background: #e8edef;
+}
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.topbar-profile {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 4px 5px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  font-family: inherit;
+}
+
+
+.topbar-profile:hover {
+  background: #f7fafb;
+}
+
+
+/* =========================================================
+   AVATAR
+========================================================= */
+
+.topbar-avatar {
+  width: 35px;
+  height: 35px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #0d3866,
+    #127d8a
+  );
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   USER
+========================================================= */
+
+.topbar-user {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  min-width: 80px;
+}
+
+
+.topbar-user strong {
+  color: #172033;
+
+  font-size: 9px;
+  font-weight: 600;
+}
+
+
+.topbar-user span {
+  margin-top: 2px;
+
+  color: #98a2b3;
+
+  font-size: 7px;
+}
+
+
+/* =========================================================
+   CHEVRON
+========================================================= */
+
+.profile-chevron {
+  color: #98a2b3;
+
+  transition: transform 0.2s ease;
+}
+
+
+.profile-chevron.rotate {
+  transform: rotate(180deg);
+}
+
+
+/* =========================================================
+   PROFILE MENU
+========================================================= */
+
+.topbar-profile-menu {
+  position: absolute;
+
+  top: 48px;
+  right: 0;
+
+  width: 170px;
+
+  padding: 6px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #e5e9ed;
+
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 10px 30px
+    rgba(23, 32, 51, 0.12);
+}
+
+
+.topbar-profile-menu button {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 9px 10px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: transparent;
+
+  color: #667085;
+
+  font-family: inherit;
+
+  font-size: 9px;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+
+.topbar-profile-menu button:hover {
+  color: #127d8a;
+
+  background: #f3f8f8;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .counsellor-topbar {
+    height: 64px;
+
+    padding: 0 14px;
+  }
+
+.topbar-logo {
+      height: 58px;
+    }
+  .topbar-role {
+    display: none;
+  }
+
+
+  .topbar-user {
+    display: none;
+  }
+
+
+  .topbar-divider {
+    display: none;
+  }
+
+}
+
+/* Logo */
+  .topbar-logo-wrapper {
+    display: flex;
+    align-items: center;
+  
+    /* No extra spacing around logo */
+    margin: 0;
+    padding: 0;
+  }
+
+   /* Logo */
+  .topbar-logo-wrapper {
+    display: flex;
+    align-items: center;
+  
+    /* No extra spacing around logo */
+    margin: 0;
+    padding: 0;
+  }
+  
+  .topbar-logo {
+    display: block;
+  
+    /* Slightly bigger */
+    width: auto;
+    height: 68px;
+  
+    object-fit: contain;
+  
+    /* Remove any CSS spacing */
+    margin: 0;
+    padding: 0;
+  }

@@ -1,0 +1,146 @@
+/* =========================================================
+   COUNSELLOR LAYOUT
+========================================================= */
+
+.counsellor-layout {
+  --sidebar-width: 235px;
+  --topbar-height: 70px;
+
+  width: 100%;
+  min-height: 100vh;
+
+  display: grid;
+
+  grid-template-columns:
+    var(--sidebar-width)
+    minmax(0, 1fr);
+
+  background: #f7fafb;
+
+  font-family: "Poppins", sans-serif;
+
+  transition:
+    grid-template-columns 0.25s ease;
+}
+
+
+/* =========================================================
+   COLLAPSED SIDEBAR
+========================================================= */
+
+.counsellor-layout.sidebar-collapsed {
+  --sidebar-width: 72px;
+}
+
+
+/* =========================================================
+   SIDEBAR WRAPPER
+========================================================= */
+
+.counsellor-sidebar-wrapper {
+  grid-column: 1;
+
+  width: var(--sidebar-width);
+  min-width: 0;
+
+  height: 100vh;
+
+  position: sticky;
+  top: 0;
+
+  z-index: 100;
+
+  overflow: visible;
+
+  transition:
+    width 0.25s ease;
+}
+
+
+/* =========================================================
+   RIGHT SIDE
+========================================================= */
+
+.counsellor-right {
+  grid-column: 2;
+
+  min-width: 0;
+  width: 100%;
+
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow-x: hidden;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.counsellor-main {
+  width: 100%;
+  max-width: 100%;
+
+  min-width: 0;
+  min-height: calc(100vh - var(--topbar-height));
+
+  box-sizing: border-box;
+
+  padding: 24px 28px 32px;
+
+  background: #f7fafb;
+
+  overflow-x: hidden;
+}
+
+
+/* =========================================================
+   ALL DIRECT CHILDREN
+========================================================= */
+
+.counsellor-main > * {
+  width: 100%;
+  max-width: 100%;
+
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+  .counsellor-layout {
+    --sidebar-width: 72px;
+  }
+
+  .counsellor-main {
+    padding: 20px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .counsellor-layout {
+    --sidebar-width: 72px;
+    --topbar-height: 64px;
+  }
+
+  .counsellor-main {
+    padding: 16px;
+  }
+
+}
