@@ -146,9 +146,7 @@ await updateSession(sessionId, {
         }
 
         const data = await getUserData(userId);
-
-        console.log("Client dashboard data:", data);
-
+        sessionStorage.setItem("clientId",data.client.id)
         setUserData(data);
       } catch (error) {
         console.error(
@@ -376,7 +374,7 @@ await updateSession(sessionId, {
                 className="reschedule-button"
                 onClick={() => {
                   router.push(
-                    `/student/reschedule/${pendingSessionConfirmation?.id}`
+                    `/client/bookSession/?sessionId=${pendingSessionConfirmation?.id}`
                   );
                 }}
               />
@@ -464,8 +462,8 @@ await updateSession(sessionId, {
                   <span>
                     {currentSession?.sessionType ===
                     "ONLINE"
-                      ? "Online Session"
-                      : "In-Person Session"}
+                      ? "Booked through online "
+                      : "Booked through Walk-in "}
                   </span>
                 </div>
 
@@ -481,7 +479,7 @@ await updateSession(sessionId, {
                 className="primary-button"
                 onClick={() => {
                   router.push(
-                    `/student/sessions/${currentSession?.id}`
+                    `/client/viewSession?sessionId=${currentSession.id}`
                   );
                 }}
               />
@@ -531,11 +529,11 @@ await updateSession(sessionId, {
                 onClick={() => {
                   if (hasCounsellor) {
                     router.push(
-                      "/student/book-session"
+                      "/client/bookSession"
                     );
                   } else {
                     router.push(
-                      "/student/counsellors"
+                      "/client/counsellors"
                     );
                   }
                 }}
@@ -566,7 +564,7 @@ await updateSession(sessionId, {
                 className="quick-action-card"
                 onClick={() =>
                   router.push(
-                    "/student/book-session"
+                    "/client/bookSession"
                   )
                 }
               >
@@ -588,7 +586,7 @@ await updateSession(sessionId, {
                 className="quick-action-card"
                 onClick={() =>
                   router.push(
-                    "/student/counsellors"
+                    "/client/counsellors"
                   )
                 }
               >
@@ -610,7 +608,7 @@ await updateSession(sessionId, {
             <Card
               className="quick-action-card"
               onClick={() =>
-                router.push("/student/sessions")
+                router.push(`/client/sessions?clientId=${userData.client.id}`)
               }
             >
               <div className="quick-action-icon">
