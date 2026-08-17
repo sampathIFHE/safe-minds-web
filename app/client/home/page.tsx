@@ -630,7 +630,7 @@ await updateSession(sessionId, {
                 className="quick-action-card"
                 onClick={() =>
                   router.push(
-                    "/student/counsellor"
+                    "/client/feedback"
                   )
                 }
               >
@@ -638,10 +638,10 @@ await updateSession(sessionId, {
                   <i className="pi pi-user" />
                 </div>
 
-                <h3>My Counsellor</h3>
+                <h3>My Feedback</h3>
 
                 <p>
-                  View your assigned counsellor.
+                  Provide feedback about your sessions.
                 </p>
 
                 <i className="pi pi-arrow-right action-arrow" />
@@ -651,18 +651,18 @@ await updateSession(sessionId, {
             <Card
               className="quick-action-card"
               onClick={() =>
-                router.push("/student/profile")
+                router.push("/client/selfAssessment")
               }
             >
               <div className="quick-action-icon">
                 <i className="pi pi-id-card" />
               </div>
 
-              <h3>My Profile</h3>
+             <h3>Self Assessment</h3>
 
-              <p>
-                Manage your personal information.
-              </p>
+<p>
+  Reflect on your wellbeing and share how you’re feeling.
+</p>
 
               <i className="pi pi-arrow-right action-arrow" />
             </Card>
