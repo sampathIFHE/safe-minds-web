@@ -4,6 +4,9 @@ import { useState } from "react";
 import { Card } from "primereact/card";
 import { InputText } from "primereact/inputtext";
 import { Button } from "primereact/button";
+import { Dropdown } from 'primereact/dropdown';
+import { RadioButton } from "primereact/radiobutton";
+import { Calendar } from "primereact/calendar";
 import "./registration.css";
 
 type ClientType = "student" | "employee";
@@ -23,6 +26,7 @@ export default function RegistrationPage() {
     designation: "",
     batch: "",
     referredBy: "",
+    studentType:""
   });
 
   const handleChange = (field: string, value: string) => {
@@ -53,6 +57,7 @@ export default function RegistrationPage() {
         : {
             employeeId: formData.employeeId,
             designation: formData.designation,
+            school: formData.school,
           }),
     };
 
@@ -185,6 +190,64 @@ export default function RegistrationPage() {
               </div>
             </div>
 
+            {clientType === "student" && (
+              <div className="registration-row">
+              <div className="registration-field">
+              <label> Student Type</label>
+
+              <div className="student-type-options">
+                <div className="student-type-option">
+                  <RadioButton
+                    inputId="dayScholar"
+                    name="studentType"
+                    value="DAY_SCHOLAR"
+                    onChange={(e) =>
+                      handleChange("studentType", e.value)
+                    }
+                    checked={formData.studentType === "DAY_SCHOLAR"}
+                  />
+                  <label htmlFor="dayScholar"> Day Scholar</label>
+                </div>
+
+                <div className="student-type-option">
+                  <RadioButton
+                    inputId="hosteller"
+                    name="studentType"
+                    value="HOSTELLER"
+                    onChange={(e) =>
+                      handleChange("studentType", e.value)
+                    }
+                    checked={formData.studentType === "HOSTELLER"}
+                  />
+                  <label htmlFor="hosteller"> Hosteller</label>
+                </div>
+              </div>
+            </div>
+            <div className="registration-field">
+  <label htmlFor="batch">Batch</label>
+
+  <Calendar
+  id="batch"
+  value={
+    formData.batch
+      ? new Date(Number(formData.batch), 0, 1)
+      : null
+  }
+  onChange={(e) =>
+    handleChange(
+      "batch",
+      e.value ? e.value.getFullYear().toString() : ""
+    )
+  }
+  view="year"
+  dateFormat="yy"
+  placeholder="Select batch year"
+  className="registration-year-picker"
+/>
+</div>
+            </div>
+          )}
+
             {/* Department */}
             <div className="registration-field">
               <label htmlFor="department">Department</label>
@@ -200,35 +263,21 @@ export default function RegistrationPage() {
             </div>
 
             {/* Student Fields */}
-            {clientType === "student" && (
-              <div className="registration-row">
-                <div className="registration-field">
-                  <label htmlFor="school">School</label>
+            <div className="registration-field">
+    <label htmlFor="school">School</label>
 
-                  <InputText
-                    id="school"
-                    value={formData.school}
-                    onChange={(e) =>
-                      handleChange("school", e.target.value)
-                    }
-                    placeholder="Enter school"
-                  />
-                </div>
-
-                <div className="registration-field">
-                  <label htmlFor="batch">Batch</label>
-
-                  <InputText
-                    id="batch"
-                    value={formData.batch}
-                    onChange={(e) =>
-                      handleChange("batch", e.target.value)
-                    }
-                    placeholder="Enter batch"
-                  />
-                </div>
-              </div>
-            )}
+    <Dropdown
+      id="school"
+      value={formData.school}
+      options={schools}
+      optionLabel="label"
+      optionValue="value"
+      onChange={(e:any) => handleChange("school", e.value)}
+      placeholder="Select school"
+      className="registration-dropdown"
+    />
+  </div>
+          
 
             {/* Employee Fields */}
             {clientType === "employee" && (
@@ -273,3 +322,31 @@ export default function RegistrationPage() {
     </div>
   );
 }
+
+const schools = [
+  {
+    value: "IBS",
+    label: "ICFAI Business School",
+    faculty: "IBS",
+  },
+  {
+    value: "ICFAI Tech School",
+    label: "ICFAI Tech School",
+    faculty: "Faculty of Science & Technology",
+  },
+  {
+    value: "ICFAI Law School",
+    label: "ICFAI Law School",
+    faculty: "Faculty of Law",
+  },
+  {
+    value: "ISArch",
+    label: "ICFAI School of Architecture",
+    faculty: "ISArch",
+  },
+  {
+    value: "ISoSS",
+    label: "ICFAI School of Social Sciences",
+    faculty: "ISoSS",
+  },
+];

@@ -139,7 +139,6 @@
 .registration-field {
   display: flex;
   flex-direction: column;
-
   gap: 8px;
   margin-bottom: 20px;
 }
@@ -147,28 +146,175 @@
 .registration-field label {
   font-size: 14px;
   font-weight: 600;
-
   color: var(--text-primary);
 }
 
+/* Input */
 .registration-field .p-inputtext {
   width: 100%;
   height: 46px;
-
   border-radius: 10px;
   border: 1px solid var(--border);
-
   padding: 0 14px;
-
   font-family: "Poppins", sans-serif;
+  font-size: 14px;
 }
 
+/* Input focus */
 .registration-field .p-inputtext:focus {
   border-color: var(--primary-light);
-
   box-shadow: 0 0 0 2px rgba(18, 125, 138, 0.12);
 }
 
+/* =========================
+   SCHOOL DROPDOWN
+   ========================= */
+
+.registration-field .registration-dropdown {
+  width: 100%;
+  height: 46px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-family: "Poppins", sans-serif;
+  background: #ffffff;
+}
+
+/* Dropdown selected value */
+.registration-field .registration-dropdown .p-dropdown-label {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 14px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+/* Placeholder */
+.registration-field
+  .registration-dropdown
+  .p-dropdown-label.p-placeholder {
+  color: #98a2b3;
+}
+
+/* Dropdown arrow section */
+.registration-field .registration-dropdown .p-dropdown-trigger {
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+/* Dropdown focus */
+.registration-field .registration-dropdown.p-focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 2px rgba(18, 125, 138, 0.12);
+}
+
+/* Dropdown panel */
+.p-dropdown-panel {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(13, 56, 102, 0.12);
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Dropdown options */
+.p-dropdown-panel .p-dropdown-items {
+  padding: 6px;
+}
+
+.p-dropdown-panel .p-dropdown-item {
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+/* Hover */
+.p-dropdown-panel .p-dropdown-item:not(.p-highlight):hover {
+  background: rgba(18, 125, 138, 0.08);
+  color: var(--primary-light);
+}
+
+/* Selected option */
+.p-dropdown-panel .p-dropdown-item.p-highlight {
+  background: rgba(18, 125, 138, 0.12);
+  color: var(--primary);
+}
+
+.school-option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.school-option-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.school-option-faculty {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.student-type-options {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 46px;
+}
+
+.student-type-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-type-option label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.registration-field .registration-year-picker {
+  width: 100%;
+  height: 46px;
+}
+
+.registration-field .registration-year-picker .p-inputtext {
+  width: 100%;
+  height: 46px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 0 14px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+}
+
+.registration-field .registration-year-picker .p-inputtext:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 2px rgba(18, 125, 138, 0.12);
+}
+
+.registration-field .registration-year-picker .p-datepicker-trigger {
+  width: 46px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.registration-field .registration-year-picker .p-datepicker-trigger:hover {
+  background: transparent;
+  color: var(--primary-light);
+}
 
 /* =========================================
    Submit Button
